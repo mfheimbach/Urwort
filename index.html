@@ -5,218 +5,227 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Urwort</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday party game, friendly and light, the phone just deals cards
-   IDEA a stack of white index cards, each age gets its own colour band like a tabbed divider
-   PICTURE the live card, large, covered until the speaker taps it; round category chips with pictograms
-   COLOUR white ground, ink, spark orange accent; ages fire/ochre/blue/teal/violet; categories amber/violet/slate/teal/pink
-   TYPE Outfit for titles, Inter for text
-   LAYOUT phone: age title, card, buttons, then age track and code; wide: card left, panels right */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#15181d,#e9edf2);--sec:light-dark(#5b6370,#9aa4b1);--line:light-dark(#e3e6eb,#252b33);--soft:light-dark(#f4f6f8,#171c22);--card:light-dark(#ffffff,#1a1f26);--spark:#ff5a1f;
---H:#e3a008;--G:#7a5af8;--M:#475467;--T:#0e9f9f;--Y:#ec4899;
---a1:#e8572a;--a2:#b8862b;--a3:#3d7dd8;--a4:#12a39a;--a5:#5b4bd6}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE everyday party game dressed as a first-contact mission; playful but the card stays readable
+   IDEA mission-control paperwork: gridded briefing paper, an archive card that arrives as an incoming transmission
+   PICTURE the live archive card, covered by a radar screen until the interpreter taps it; round knowledge badges
+   COLOUR paper white with a faint grid, ink, signal orange; ages amber/maroon/blue/green/violet; knowledge green/raspberry/graphite/blue/orange
+   TYPE Space Grotesk titles, IBM Plex Sans text, IBM Plex Mono only for the channel code and card numbers
+   LAYOUT phone: archive title, card, buttons, then archive track, channel, legend; wide: card left, panels right */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0f14);--grid:light-dark(#eef1f5,#141922);--ink:light-dark(#111418,#e8ecf1);--sec:light-dark(#5a626e,#9aa3af);--line:light-dark(#dfe3e8,#232a35);--soft:light-dark(#f5f7f9,#131820);--card:light-dark(#ffffff,#161c25);--sig:#e8590c;
+--L:#2f9e44;--K:#c2255c;--F:#343a40;--T:#1971c2;--R:#e8590c;
+--a1:#b45309;--a2:#9f1239;--a3:#1d4ed8;--a4:#047857;--a5:#6d28d9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--F:#5f6b78}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--F:#5f6b78}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:84px}
+body{color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:1080px;margin:0 auto;padding:0 max(16px,4vw)}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding-block:10px}
-.brand{display:flex;align-items:center;gap:10px;font:700 23px/1 Outfit,sans-serif;letter-spacing:-.01em}
-.brand svg{width:26px;height:26px}
+.brand{display:flex;align-items:center;gap:10px;font:700 24px/1 "Space Grotesk",sans-serif}
+.brand svg{width:30px;height:30px}
+.brand small{font:500 14px "IBM Plex Sans",sans-serif;color:var(--sec)}
 nav{display:flex;gap:4px}
-nav a{text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
-nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav a{text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:var(--sig);color:#fff}
 main{padding-block:22px 44px}
 .view{display:none}.view.on{display:block}
 .play{display:grid;gap:22px}
 @media(min-width:860px){.play{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
 .status{margin-bottom:14px}
-.status h1{font:700 clamp(28px,6vw,40px)/1.08 Outfit,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
+.status h1{font:700 clamp(28px,6vw,40px)/1.08 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 4px}
 .status p{margin:0;color:var(--sec)}
-.status b{color:var(--spark)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;position:relative;box-shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px -12px rgba(16,24,40,.18)}
-.band{background:var(--age);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;font-weight:600;flex-wrap:wrap}
-.band .no{opacity:.85;font-variant-numeric:tabular-nums}
+.status b{color:var(--sig)}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:14px;overflow:hidden;position:relative}
+.band{background:var(--age);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px 10px;padding:11px 16px;font-weight:600;flex-wrap:wrap}
+.band .no{font:600 14px "IBM Plex Mono",monospace;opacity:.9}
 .sides{display:flex;gap:4px}
-.sides button{min-height:34px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;font-size:14px;font-weight:500}
+.sides button{min-height:34px;padding:0 12px;border-radius:6px;border:1.5px solid rgba(255,255,255,.75);background:transparent;color:#fff;font-size:14px;font-weight:500}
 .sides button[aria-pressed=true]{background:#fff;color:var(--age)}
 .rows{list-style:none;margin:0;padding:6px 10px 10px}
-.rows li+li{border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 8px;border-radius:14px;border:2px solid transparent;background:transparent;width:100%;text-align:left;min-height:62px}
-.row[aria-pressed=true]{border-color:var(--age);background:color-mix(in srgb,var(--age) 10%,transparent)}
-.row .w{font:600 clamp(18px,4.6vw,22px)/1.25 Inter,sans-serif;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.rows li+li{border-top:1px dashed var(--line)}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 8px;border-radius:10px;border:2px solid transparent;background:transparent;width:100%;text-align:left;min-height:62px}
+.row[aria-pressed=true]{border-color:var(--sig);background:color-mix(in srgb,var(--sig) 9%,transparent)}
+.row .w{font:600 clamp(18px,4.6vw,22px)/1.25 "IBM Plex Sans",sans-serif;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .row .d{font-weight:400;color:var(--sec)}
-.row .k{font-size:13px;color:var(--sec);font-variant-numeric:tabular-nums}
+.row .k{font:500 13px "IBM Plex Mono",monospace;color:var(--sec)}
 .chips{display:flex;gap:4px}
 .chip{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
 .chip svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.cover{position:absolute;inset:0;border:0;background:var(--age);color:#fff;display:grid;place-items:center;text-align:center;padding:28px;width:100%}
-.cover svg{width:64px;height:64px;margin:0 auto 14px;display:block;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.cover strong{display:block;font:700 26px/1.15 Outfit,sans-serif;margin-bottom:6px}
-.cover span{opacity:.9;font-size:15px}
+.cover{position:absolute;inset:0;border:0;background:#0b1410;color:#d7f5e3;display:grid;place-items:center;text-align:center;padding:24px;width:100%;overflow:hidden}
+.radar{position:absolute;width:520px;height:520px;left:50%;top:50%;margin:-260px 0 0 -260px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 59px,rgba(80,220,140,.22) 59px 60px)}
+.radar::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(80,220,140,.35),transparent 60deg)}
+.blip{position:absolute;width:8px;height:8px;border-radius:50%;background:#7dffb0;left:64%;top:36%}
+.cover .msg{position:relative;max-width:22em}
+.cover strong{display:block;font:700 26px/1.15 "Space Grotesk",sans-serif;margin-bottom:6px}
+.cover span{font-size:15px;opacity:.9}
 .card.open .cover{display:none}
+@media(prefers-reduced-motion:no-preference){.radar::after{animation:sweep 4s linear infinite}.card.open .rows{animation:deal .25s ease-out}}
+@keyframes sweep{to{transform:rotate(1turn)}}
+@keyframes deal{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.btn{min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:500}
-.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink);flex:1 1 180px}
+.btn{min-height:48px;padding:0 18px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);font-weight:600}
+.btn.main{background:var(--sig);color:#fff;border-color:var(--sig);flex:1 1 180px}
 .btn:disabled{opacity:.4;cursor:default}
 .btn:focus-visible,nav a:focus-visible,.row:focus-visible,input:focus-visible,.sides button:focus-visible{outline:3px solid var(--a3);outline-offset:2px}
 aside{display:grid;gap:16px}
-.panel{background:var(--soft);border-radius:18px;padding:16px 18px}
-.panel h2{font:700 18px Outfit,sans-serif;margin:0 0 10px}
-.age{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px;padding-block:3px}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px 18px}
+.panel h2{font:700 18px "Space Grotesk",sans-serif;margin:0 0 10px}
+.age{display:grid;grid-template-columns:6.4em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px;padding-block:3px}
 .dots{display:flex;gap:6px;flex-wrap:wrap}
 .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--c)}
 .dot.done{background:var(--c)}
 .dot.now{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 35%,transparent)}
 .age .t{color:var(--sec);white-space:nowrap}
 .code{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.code output{font:700 30px Outfit,sans-serif;letter-spacing:.12em}
+.code output{font:600 30px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--sig)}
 .join{display:flex;gap:8px;margin-top:12px}
-.join input{font:inherit;font-size:16px;text-transform:uppercase;letter-spacing:.1em;width:7em;min-height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink)}
+.join input{font:500 16px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.1em;width:7em;min-height:48px;padding:0 14px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .note{color:var(--sec);font-size:14px;margin:10px 0 0}
 .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px}
 .legend div{display:flex;align-items:center;gap:8px;font-size:15px}
-.prose{max-width:70ch}
-.prose h2{font:700 27px/1.15 Outfit,sans-serif;letter-spacing:-.01em;margin:32px 0 8px}
-.prose h2:first-child{margin-top:4px}
-.prose h3{font:700 18px Outfit,sans-serif;margin:20px 0 4px}
+.prose{max-width:70ch;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px)}
+.prose h2{font:700 27px/1.15 "Space Grotesk",sans-serif;letter-spacing:-.01em;margin:32px 0 8px}
+.prose h2:first-child{margin-top:0}
+.prose h3{font:700 18px "Space Grotesk",sans-serif;margin:20px 0 4px}
 .prose p,.prose li{margin:0 0 8px}
-.rule{border-left:5px solid var(--spark);background:var(--soft);border-radius:0 14px 14px 0;padding:14px 16px;margin:10px 0 18px}
+.rule{border:2px solid var(--sig);border-radius:10px;padding:14px 16px;margin:10px 0 18px}
+.rule b{color:var(--sig)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;text-align:left}
 th{color:var(--sec);font-weight:500;font-size:13px}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .mats{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:16px}
-.mat{background:var(--soft);border-radius:18px;padding:18px;display:grid;gap:10px;align-content:start}
+.mat{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:10px;align-content:start}
 .mat svg{width:100%;height:auto;max-height:140px}
-.mat h3{margin:0;font:700 19px Outfit,sans-serif}
+.mat h3{margin:0;font:700 19px "Space Grotesk",sans-serif}
 .mat p{margin:0;color:var(--sec);font-size:15px}
-.mat a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:48px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500}
-footer{border-top:1px solid var(--line);color:var(--sec);font-size:14px;padding-block:18px 28px}
+.mat a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:48px;border-radius:8px;background:var(--sig);color:#fff;font-weight:600}
+footer{border-top:2px solid var(--ink);background:var(--bg);color:var(--sec);font-size:14px;padding-block:18px 28px}
 @media(max-width:420px){.chip{width:26px;height:26px}.chip svg{width:15px;height:15px}.chips{gap:2px}.row{gap:9px;padding-inline:6px}}
-@media(prefers-reduced-motion:no-preference){.card.open .rows{animation:deal .25s ease-out}}
-@keyframes deal{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
-  <div class="brand"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 18a8 8 0 0 1 16 0" fill="none" stroke="#ff5a1f" stroke-width="2.6" stroke-linecap="round"/><path d="M9 18a4 4 0 0 1 8 0" fill="none" stroke="#ff5a1f" stroke-width="2.6" stroke-linecap="round"/><circle cx="13" cy="18" r="1.8" fill="#ff5a1f"/></svg>Urwort</div>
-  <nav><a href="#spielen" id="nav-spielen">Spielen</a><a href="#regeln" id="nav-regeln">Regeln</a><a href="#spielplan" id="nav-spielplan">Spielplan</a></nav>
+  <div class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="8" cy="15" r="2.4" fill="#e8590c"/><g fill="none" stroke="#e8590c" stroke-width="2.4" stroke-linecap="round"><path d="M13 9a8 8 0 0 1 0 12"/><path d="M17.5 5.5a13 13 0 0 1 0 19"/><path d="M22 2a18 18 0 0 1 0 26"/></g></svg>Urwort<small>Erstkontakt</small></div>
+  <nav><a href="#spielen" id="nav-spielen">Mission</a><a href="#regeln" id="nav-regeln">Einsatzregeln</a><a href="#spielplan" id="nav-spielplan">Missionsplan</a></nav>
 </div></header>
 
 <main class="wrap">
 <section class="view" id="spielen">
   <div class="play">
     <div>
-      <div class="status"><h1 id="st-title">Feuer · Runde 1 von 4</h1><p id="st-tok"></p></div>
+      <div class="status"><h1 id="st-title">Urzeit</h1><p id="st-tok"></p></div>
       <div class="card" id="card">
         <div class="band"><span id="c-age"></span><span class="sides" id="sides"></span><span class="no" id="c-no"></span></div>
         <ul class="rows" id="rows"></ul>
-        <button class="cover" id="cover" type="button"><div>
-          <svg viewBox="0 0 64 64"><path d="M8 32s9-16 24-16 24 16 24 16-9 16-24 16S8 32 8 32z"/><circle cx="32" cy="32" r="7"/><path d="M12 52L52 12"/></svg>
-          <strong>Nicht hinschauen</strong><span>Wer diese Runde spricht, tippt hier und wählt einen Begriff.</span></div></button>
+        <button class="cover" id="cover" type="button"><span class="radar"></span><span class="blip"></span><span class="msg">
+          <strong>Eingehende Übertragung</strong><span>Nur für die Person, die diesmal dolmetscht. Tippen, um die Archivkarte zu entschlüsseln.</span></span></button>
       </div>
       <div class="acts">
         <button class="btn" id="b-back" type="button">Zurück</button>
-        <button class="btn" id="b-redraw" type="button">Zweite Karte aufdecken</button>
-        <button class="btn main" id="b-next" type="button">Nächste Runde</button>
+        <button class="btn" id="b-redraw" type="button">Zweite Archivkarte</button>
+        <button class="btn main" id="b-next" type="button">Nächste Übertragung</button>
       </div>
     </div>
     <aside>
-      <div class="panel"><h2>Zeitalter</h2><div id="track"></div>
-        <p class="note">Funken im Vorrat: höchstens 6.</p></div>
-      <div class="panel"><h2>Spielcode</h2>
-        <div class="code"><output id="code">----</output><button class="btn" id="b-new" type="button">Neues Spiel</button></div>
-        <p class="note">Gleicher Code, gleiche Karten: Spielt ihr online, öffnet jede Person ihre eigene Kopie.</p>
-        <form class="join" id="f-join"><input id="in-code" maxlength="4" autocomplete="off" placeholder="Code" aria-label="Spielcode"><button class="btn" type="submit">Beitreten</button></form>
+      <div class="panel"><h2>Erdarchiv</h2><div id="track"></div>
+        <p class="note">Akku: höchstens 6 Energiezellen.</p></div>
+      <div class="panel"><h2>Kanal</h2>
+        <div class="code"><output id="code">----</output><button class="btn" id="b-new" type="button">Neue Mission</button></div>
+        <p class="note">Gleicher Kanal, gleiche Archivkarten: Spielt ihr verteilt, stellt jede Person ihr Handy auf denselben Kanal.</p>
+        <form class="join" id="f-join"><input id="in-code" maxlength="4" autocomplete="off" placeholder="Kanal" aria-label="Kanal"><button class="btn" type="submit">Einwählen</button></form>
       </div>
-      <div class="panel"><h2>Chips</h2><div class="legend" id="legend"></div>
-        <p class="note">Feuer und Dorf: Begriffspaare, jede Hälfte zählt. Im Netz tragen Begriffe zwei Symbole, bei den Sternen drei.</p></div>
+      <div class="panel"><h2>Erkenntnisse</h2><div class="legend" id="legend"></div>
+        <p class="note">Urzeit und Mittelalter: Begriffspaare, jede Hälfte zählt. In der Gegenwart tragen Begriffe zwei Symbole, in der Zukunft drei.</p></div>
     </aside>
   </div>
 </section>
 
 <section class="view prose" id="regeln">
-  <h2>Worum es geht</h2>
-  <p>Ihr seid eine Sippe ohne gemeinsame Sprache. In 15 Runden erfindet ihr Wörter und bringt euch damit Begriffe aus fünf Zeitaltern bei, vom Lagerfeuer bis zu den Sternen. Kooperativ, 3–5 Personen, 2–3 Stunden. Ihr braucht ein Handy mit dieser Seite, einen ausgedruckten Spielplan, Stifte und 6 kleine Gegenstände als Funken (Münzen, Steinchen).</p>
-  <div class="rule"><b>Die eine Regel.</b> Beim Erklären spricht der ganze Tisch nur Urwort. Gesten sind nur in den Zeitaltern Feuer und Dorf erlaubt.</div>
-  <h3>Anfang</h3>
-  <ol><li>Gebt eurer Sippe einen Namen.</li>
-  <li>Erfindet reihum 16 Urwörter: erst einen Laut, dann zeigt ihr auf etwas im Raum. Das ist die Bedeutung.</li>
+  <h2>Lage</h2>
+  <p>Ein fremdes Schiff ist gelandet. Ihr seid das Kontaktteam: Menschen und Besucher, ohne ein einziges gemeinsames Wort. In 15 Übertragungen baut ihr eine Kontaktsprache auf und erklärt den Gästen die Erde, von der Urzeit bis zur Zukunft. Gelingt das, wird aus Neugier ein Bündnis.</p>
+  <p>Kooperativ, 3–5 Personen, 2–3 Stunden. Ihr braucht ein Handy mit dieser Seite, einen ausgedruckten Missionsplan, Stifte und 6 kleine Gegenstände als Energiezellen (Münzen, Steinchen).</p>
+  <div class="rule"><b>Funkdisziplin.</b> Während der Übertragung spricht der ganze Tisch nur Urwort. Gesten sind nur in Urzeit und Mittelalter erlaubt.</div>
+  <h3>Erstkontakt</h3>
+  <ol><li>Gebt eurer Mission einen Namen.</li>
+  <li>Erfindet reihum 16 Urwörter: erst ein Signal, also einen Laut, dann zeigt ihr auf etwas im Raum. Das ist die Bedeutung.</li>
   <li>Darunter müssen <b>Ja</b>, <b>Nein</b>, <b>Ich</b> und <b>Verstehen</b> sein.</li>
   <li>Begrüßung: Jede Person sagt „Ich“ und ihren Namen, die anderen antworten „Verstehen“.</li></ol>
-  <h3>Gute Wörter</h3>
-  <ul><li>Kurz, 1–4 Silben, ohne Bedeutung in eurer Alltagssprache.</li><li>Sie klingen nicht nach dem, was sie bedeuten.</li><li>Kein Laut doppelt.</li></ul>
-  <h2>Eine Runde</h2>
-  <p>Wer spricht, wechselt nach jeder Runde im Uhrzeigersinn.</p>
-  <h3>A · Ziehen</h3>
-  <p>Die Sprecherin öffnet die Karte in der App und wählt geheim einen von fünf Begriffen; einmal darf sie eine zweite Karte aufdecken und aus beiden wählen. Sie schreibt einen neuen Laut auf den Spielplan, die Bedeutung bleibt leer. Dann kommen Funken in den Vorrat, je nach Zeitalter, höchstens 6.</p>
-  <h3>B · Erklären, nur Urwort</h3>
-  <p>Sie erklärt mit den Wörtern, die es schon gibt. Erlaubt ist ein <b>Brückenwort</b>: ein weiterer Laut, dessen Bedeutung sie für sich behält. Wer glaubt, es zu wissen, ruft „Verstehen“, legt einen Funken ab und nennt den Begriff in Alltagssprache. Ungefähr richtig reicht; bei Paaren zählt jede Hälfte. Ist der Vorrat leer, ist die Runde verloren.</p>
-  <div class="scroll"><table><thead><tr><th class="n">Funken</th><th>Hilfe, je einmal pro Runde, alle einverstanden</th><th>Was passiert</th></tr></thead><tbody>
-  <tr><td class="n">1</td><td>Zeigen</td><td>Die Sprecherin zeigt auf etwas im Raum</td></tr>
-  <tr><td class="n">2</td><td>Übersetzen</td><td>Sie verrät die Bedeutung des Brückenworts</td></tr>
-  <tr><td class="n">3</td><td>Zusatzwort</td><td>Sie erfindet ein weiteres Wort, mit Bedeutung</td></tr></tbody></table></div>
-  <h3>C · Festhalten, Alltagssprache</h3>
-  <p>Geschafft: Für jedes Symbol des Begriffs gibt es einen Chip. Ob geschafft oder nicht: Tragt die Bedeutungen von neuem Wort und Brückenwort ein. Tausch: Dreht 2 gleiche Chips oder 1 Mythos-Chip um und erfindet dafür ein Wort mehr.</p>
-  <h3>Den Spielplan benutzen</h3>
-  <ul><li>Eine Variante pro Partie. Jedes neue Wort, auch Brücken-, Zusatz- und Tauschwörter, nimmt den nächsten freien Platz in der Gruppe seines Anfangsbuchstabens. Den Buchstaben groß ins Feld ANF.</li>
-  <li>Ist eine Gruppe voll, muss der Laut mit einem Buchstaben aus einer Gruppe beginnen, die noch Platz hat.</li>
-  <li>Höchstens 3 neue Wörter pro Runde, so reichen die 63 Plätze.</li>
-  <li>Funken und benutzte Hilfen liegen auf den gestrichelten Feldern; Runden abhaken, Chips als Strichliste zählen.</li></ul>
-  <h2>Zeitalter und Punkte</h2>
-  <div class="scroll"><table><thead><tr><th></th><th class="n">Feuer</th><th class="n">Dorf</th><th class="n">Stadt</th><th class="n">Netz</th><th class="n">Sterne</th></tr></thead><tbody>
-  <tr><td>Runden</td><td class="n">4</td><td class="n">4</td><td class="n">3</td><td class="n">2</td><td class="n">2</td></tr>
-  <tr><td>Funken</td><td class="n">+5</td><td class="n">+4</td><td class="n">+3</td><td class="n">+2</td><td class="n">+2</td></tr></tbody></table></div>
-  <ul><li>Haus, Geist, Macht, Technik: je 1 Punkt. Mythos: 2 Punkte, und er ersetzt im Satz jede Art.</li><li>+3 für jeden vollen Satz aus allen vier Arten. Umgetauschte Chips zählen mit.</li></ul>
-  <div class="scroll"><table><thead><tr><th>Rang</th><th class="n">Lagerfeuer</th><th class="n">Dorf</th><th class="n">Stadt</th><th class="n">Sternenvolk</th></tr></thead><tbody>
+  <h3>Saubere Signale</h3>
+  <ul><li>Kurz, 1–4 Silben, ohne Bedeutung in einer Erdsprache.</li><li>Sie klingen nicht nach dem, was sie bedeuten.</li><li>Kein Signal doppelt.</li></ul>
+  <h2>Eine Übertragung</h2>
+  <p>Wer dolmetscht, wechselt nach jeder Übertragung im Uhrzeigersinn. Alle anderen spielen die Besucher.</p>
+  <h3>A · Senden</h3>
+  <p>Die Dolmetscherin öffnet die Archivkarte in der App und wählt geheim einen von fünf Erdbegriffen; einmal darf sie eine zweite Archivkarte öffnen und aus beiden wählen. Sie notiert ein neues Signal auf dem Missionsplan, die Bedeutung bleibt leer. Dann wird der Akku geladen, je nach Archivschicht, höchstens 6 Zellen.</p>
+  <h3>B · Übertragen, nur Urwort</h3>
+  <p>Sie erklärt mit den Urwörtern, die es schon gibt. Erlaubt ist ein <b>Hilfssignal</b>: ein weiterer Laut, dessen Bedeutung sie für sich behält. Wer glaubt, es zu wissen, ruft „Verstehen“, gibt eine Zelle ab und nennt den Begriff in Erdsprache. Ungefähr richtig reicht; bei Paaren zählt jede Hälfte. Ist der Akku leer, bricht die Übertragung ab.</p>
+  <div class="scroll"><table><thead><tr><th class="n">Zellen</th><th>Hilfe, je einmal pro Übertragung, alle einverstanden</th><th>Was passiert</th></tr></thead><tbody>
+  <tr><td class="n">1</td><td>Zeigen</td><td>Die Dolmetscherin zeigt auf etwas im Raum</td></tr>
+  <tr><td class="n">2</td><td>Entschlüsseln</td><td>Sie verrät die Bedeutung des Hilfssignals</td></tr>
+  <tr><td class="n">3</td><td>Zusatzwort</td><td>Sie erfindet ein weiteres Urwort, mit Bedeutung</td></tr></tbody></table></div>
+  <h3>C · Protokollieren, Erdsprache erlaubt</h3>
+  <p>Verstanden: Für jedes Symbol des Begriffs gibt es eine Erkenntnis. Ob verstanden oder nicht: Tragt die Bedeutungen von neuem Urwort und Hilfssignal ein. Datentausch: Dreht 2 gleiche Erkenntnisse oder 1 Rätsel um und erfindet dafür ein Urwort mehr.</p>
+  <h3>Den Missionsplan benutzen</h3>
+  <ul><li>Eine Variante pro Partie. Jedes neue Urwort, auch Hilfssignale, Zusatz- und Tauschwörter, nimmt den nächsten freien Platz in der Gruppe seines Anfangsbuchstabens. Den Buchstaben groß ins Feld ANF.</li>
+  <li>Ist eine Gruppe voll, muss das Signal mit einem Buchstaben aus einer Gruppe beginnen, die noch Platz hat.</li>
+  <li>Höchstens 3 neue Urwörter pro Übertragung, so reichen die 63 Plätze.</li>
+  <li>Zellen und benutzte Hilfen liegen auf den gestrichelten Feldern; Übertragungen abhaken, Erkenntnisse als Strichliste zählen.</li></ul>
+  <h2>Erdarchiv und Kontaktbilanz</h2>
+  <div class="scroll"><table><thead><tr><th></th><th class="n">Urzeit</th><th class="n">Mittelalter</th><th class="n">Neuzeit</th><th class="n">Gegenwart</th><th class="n">Zukunft</th></tr></thead><tbody>
+  <tr><td>Übertragungen</td><td class="n">4</td><td class="n">4</td><td class="n">3</td><td class="n">2</td><td class="n">2</td></tr>
+  <tr><td>Zellen laden</td><td class="n">+5</td><td class="n">+4</td><td class="n">+3</td><td class="n">+2</td><td class="n">+2</td></tr></tbody></table></div>
+  <ul><li>Leben, Kultur, Konflikt, Technik: je 1 Punkt. Rätsel: 2 Punkte, und es ersetzt im Satz jede Art.</li><li>+3 für jeden vollen Satz aus allen vier Arten. Getauschte Erkenntnisse zählen mit.</li></ul>
+  <div class="scroll"><table><thead><tr><th>Ausgang</th><th class="n">Missverständnis</th><th class="n">Handelsabkommen</th><th class="n">Freundschaft</th><th class="n">Galaktischer Bund</th></tr></thead><tbody>
   <tr><td>Punkte</td><td class="n">unter 20</td><td class="n">20+</td><td class="n">30+</td><td class="n">55+</td></tr></tbody></table></div>
 </section>
 
 <section class="view" id="spielplan">
-  <div class="prose"><h2>Spielplan zum Ausdrucken</h2><p>Ein Plan pro Sippe, alles auf einer Seite: Wörterbuch mit 63 Plätzen nach Anfangsbuchstaben, dazu Funken, Zeitalter, Chips und Punkte.</p>
-  <p><b>Jedes PDF enthält sechs Varianten desselben Plans, ihr druckt pro Partie nur eine.</b> Sie unterscheiden sich darin, in wie viele Buchstabengruppen die 63 Plätze aufgeteilt sind: 5 Gruppen lassen viel Freiheit beim Anfangsbuchstaben, 10 Gruppen sind enger und kniffliger. Die letzte Seite erklärt die Regeln. Druckt in Originalgröße, ohne „An Seite anpassen“.</p></div>
+  <div class="prose"><h2>Missionsplan zum Ausdrucken</h2><p>Ein Plan pro Mission, alles auf einer Seite: Lexikon mit 63 Plätzen nach Anfangsbuchstaben, dazu Energiezellen, Erdarchiv, Erkenntnisse und Kontaktbilanz.</p>
+  <p><b>Jedes PDF enthält sechs Varianten desselben Plans, ihr druckt pro Partie nur eine.</b> Sie unterscheiden sich darin, in wie viele Buchstabengruppen die 63 Plätze aufgeteilt sind: 5 Gruppen lassen viel Freiheit beim Anfangsbuchstaben, 10 Gruppen sind enger und kniffliger. Die letzte Seite enthält die Einsatzregeln. Druckt in Originalgröße, ohne „An Seite anpassen“.</p></div>
   <div class="mats">
     <div class="mat">
-      <svg viewBox="0 0 210 104" aria-hidden="true"><rect x="1" y="1" width="208" height="102" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/><g fill="var(--line)"><rect x="12" y="20" width="44" height="74" rx="2"/><rect x="62" y="20" width="44" height="74" rx="2"/><rect x="112" y="20" width="44" height="74" rx="2"/></g><g fill="none" stroke="var(--sec)"><circle cx="170" cy="30" r="5"/><circle cx="184" cy="30" r="5"/><rect x="162" y="44" width="36" height="50" rx="3"/></g><rect x="12" y="9" width="36" height="5" rx="2" fill="var(--ink)"/></svg>
-      <h3>A3 quer</h3><p>Seite 1–6: Varianten mit 5, 6, 7, 8, 9 oder 10 Gruppen. Seite 7: Regeln. Druckt eine Variantenseite.</p>
-      <a href="urwort-spielplan-a3.pdf">A3-PDF öffnen</a></div>
+      <svg viewBox="0 0 210 104" aria-hidden="true"><rect x="1" y="1" width="208" height="102" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><g fill="var(--line)"><rect x="12" y="20" width="44" height="74" rx="2"/><rect x="62" y="20" width="44" height="74" rx="2"/><rect x="112" y="20" width="44" height="74" rx="2"/></g><g fill="none" stroke="var(--sec)"><rect x="163" y="24" width="7" height="11" rx="1.5"/><rect x="175" y="24" width="7" height="11" rx="1.5"/><rect x="187" y="24" width="7" height="11" rx="1.5"/><rect x="162" y="44" width="36" height="50" rx="3"/></g><circle cx="15" cy="11" r="2" fill="#e8590c"/><rect x="21" y="9" width="30" height="5" rx="2" fill="var(--ink)"/></svg>
+      <h3>A3 quer</h3><p>Seite 1–6: Varianten mit 5, 6, 7, 8, 9 oder 10 Gruppen. Seite 7: Einsatzregeln. Druckt eine Variantenseite.</p>
+      <a href="urwort-missionsplan-a3.pdf">A3-PDF öffnen</a></div>
     <div class="mat">
-      <svg viewBox="0 0 210 104" aria-hidden="true"><rect x="1" y="1" width="102" height="102" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/><rect x="107" y="1" width="102" height="102" rx="6" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/><g fill="var(--line)"><rect x="10" y="20" width="40" height="74" rx="2"/><rect x="55" y="20" width="40" height="74" rx="2"/><rect x="116" y="20" width="40" height="74" rx="2"/></g><g fill="none" stroke="var(--sec)"><circle cx="168" cy="30" r="5"/><circle cx="182" cy="30" r="5"/><rect x="161" y="44" width="40" height="50" rx="3"/></g><rect x="10" y="9" width="32" height="5" rx="2" fill="var(--ink)"/></svg>
-      <h3>2 × A4 hoch</h3><p>Je Variante zwei Seiten, linke und rechte Hälfte: Seite 1–2 sind 5 Gruppen, 3–4 sind 6 Gruppen, bis 11–12 mit 10 Gruppen. Seite 13–14: Regeln. Nebeneinander gelegt so groß wie A3.</p>
-      <a href="urwort-spielplan-a4.pdf">A4-PDF öffnen</a></div>
+      <svg viewBox="0 0 210 104" aria-hidden="true"><rect x="1" y="1" width="102" height="102" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><rect x="107" y="1" width="102" height="102" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><g fill="var(--line)"><rect x="10" y="20" width="40" height="74" rx="2"/><rect x="55" y="20" width="40" height="74" rx="2"/><rect x="116" y="20" width="40" height="74" rx="2"/></g><g fill="none" stroke="var(--sec)"><rect x="163" y="24" width="7" height="11" rx="1.5"/><rect x="175" y="24" width="7" height="11" rx="1.5"/><rect x="187" y="24" width="7" height="11" rx="1.5"/><rect x="161" y="44" width="40" height="50" rx="3"/></g><circle cx="13" cy="11" r="2" fill="#e8590c"/><rect x="19" y="9" width="26" height="5" rx="2" fill="var(--ink)"/></svg>
+      <h3>2 × A4 hoch</h3><p>Je Variante zwei Seiten, linke und rechte Hälfte: Seite 1–2 sind 5 Gruppen, 3–4 sind 6 Gruppen, bis 11–12 mit 10 Gruppen. Seite 13–14: Einsatzregeln. Nebeneinander gelegt so groß wie A3.</p>
+      <a href="urwort-missionsplan-a4.pdf">A4-PDF öffnen</a></div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap">Urwort · ein kooperatives Spiel ums Sprache-Erfinden. Frei zum Spielen und Ausdrucken.</div></footer>
+<footer><div class="wrap">Urwort · ein kooperatives Erstkontakt-Spiel. Frei zum Spielen und Ausdrucken.</div></footer>
 
 <script>
 {
 const DATA = {"1C":[["Blick","schauen"],["Ohr","hören"],["Nase","riechen"],["Zunge","schmecken"],["Haut","fühlen"],["Gehirn","denken"],["Traum","schlafen"],["Mund","sprechen"],["Baby","schreien"],["Träne","weinen"],["Gesicht","lächeln"],["Lachen","froh"],["Kleeblatt","glücklich"],["Abschied","gehen"],["Angst","fürchten"],["Kuss","lieben"],["Schlaf","müde"],["Hahn","wach"],["Frühling","jung"],["Greis","alt"],["Geburt","neu"],["Mensch","leben"],["Leiche","tot"],["Herzschlag","lebendig"],["Seele","ewig"],["Zwilling","gleich"],["Einsiedler","allein"],["Blüte","schön"],["Lampe","hell"],["Nacht","dunkel"],["Regenbogen","bunt"],["Rabe","schlau"],["Nebel","grau"],["Krone","golden"],["Sommer","warm"],["Feder","leicht"],["Gewitter","laut"],["Blitz","schnell"],["Vollmond","rund"],["Erde","braun"],["Echo","zurück"],["Spur","finden"],["Bild","zeigen"],["Farbe","malen"],["Kleid","tragen"],["Kind","spielen"],["Kreuz","beten"],["Geburtstag","feiern"],["Freund","helfen"],["Mutter","sorgen"],["Stimme","rufen"],["Glocke","klingen"],["Kerze","romantisch"],["Körper","nackt"],["Spiegelbild","erkennen"],["Perle","selten"],["Herbst","fallen"],["Wind","kühl"],["Duft","angenehm"],["Lüge","falsch"]],"1D":[["Suppe","essen"],["Durst","trinken"],["Küche","kochen"],["Teig","backen"],["Pfanne","braten"],["Futter","fressen"],["Kartoffel","satt"],["Bonbon","süß"],["Zitrone","sauer"],["Zwiebel","scharf"],["Butter","fett"],["Bauch","voll"],["Wurm","dünn"],["Topf","heiß"],["Teller","leer"],["Seife","sauber"],["Schwein","schmutzig"],["Pfütze","nass"],["Kissen","weich"],["Scherbe","kaputt"],["Sofa","bequem"],["Bett","liegen"],["Stuhl","sitzen"],["Haus","wohnen"],["Stall","füttern"],["Huhn","legen"],["Ente","schwimmen"],["Hase","feige"],["Floh","springen"],["Schnecke","langsam"],["Kater","faul"],["Kröte","hässlich"],["Biene","fleißig"],["Ernte","reif"],["Korb","sammeln"],["Schaufel","graben"],["Brunnen","holen"],["Eimer","füllen"],["Schüssel","mischen"],["Schere","schneiden"],["Lamm","sanft"],["Wiese","blühen"],["Gemüse","gesund"],["Salat","frisch"],["Frühstück","morgens"],["Kirsche","rot"],["Nuss","knacken"],["Fuß","laufen"],["Schuh","passen"],["Zahn","beißen"],["Besen","putzen"],["Bart","lang"],["Fell","dicht"],["Feld","weit"],["Schürze","binden"],["Quelle","klar"],["Nest","bauen"],["Mehl","fein"],["Schwamm","saugen"],["Löffel","rühren"]],"1M":[["Tiger","stark"],["Schlange","gefährlich"],["Pilz","giftig"],["Hengst","wild"],["Adler","jagen"],["Gepard","rennen"],["Raubtier","töten"],["Gazelle","fliehen"],["Höhle","verstecken"],["Falle","fangen"],["Speer","werfen"],["Keule","schlagen"],["Faust","boxen"],["Ast","brechen"],["Orkan","zerstören"],["Feuer","brennen"],["Fackel","anzünden"],["Brand","löschen"],["Wal","riesig"],["Elch","groß"],["Nilpferd","dick"],["Käfer","klein"],["Dorn","spitz"],["Hornisse","stechen"],["Pfote","kratzen"],["Kralle","packen"],["Horn","stoßen"],["Schild","hart"],["Helm","sicher"],["Revier","verteidigen"],["Nashorn","angreifen"],["Kampf","siegen"],["Krieger","mutig"],["Reh","ängstlich"],["Narbe","dauerhaft"],["Wunde","schmerzen"],["Gift","tödlich"],["Muskel","kräftig"],["Affe","frech"],["Eule","klug"],["Luchs","leise"],["Panther","heimlich"],["Hirsch","stolz"],["Esel","dumm"],["Schaf","folgen"],["Stier","wütend"],["Pony","reiten"],["Kaninchen","vermehren"],["Jagd","verfolgen"],["Geier","hungrig"],["Hyäne","gemein"],["Falke","sehen"],["Fliege","nerven"],["Mauer","schützen"],["Rudel","zusammen"],["Felsbrocken","rollen"],["Mammut","ausgestorben"],["Kranich","fliegen"],["Knie","beugen"],["Spinne","eklig"]],"1S":[["Granit","fest"],["Lava","flüssig"],["Kiesel","glatt"],["Rinde","rau"],["Wurzel","tief"],["Gipfel","hoch"],["Klippe","steil"],["Tal","eng"],["Bach","schmal"],["Ebene","flach"],["Horizont","fern"],["Schnee","weiß"],["Ozean","blau"],["Wald","grün"],["Sonnenblume","gelb"],["Mondlicht","nachts"],["Metall","glänzend"],["Kristall","rein"],["Gletscher","schmelzen"],["Winter","kalt"],["Wüste","trocken"],["Kohle","schwarz"],["Strand","baden"],["See","still"],["Moos","feucht"],["Fluss","fließen"],["Dampf","steigen"],["Moor","sinken"],["Seerose","treiben"],["Planet","kreisen"],["Magnet","anziehen"],["Harz","kleben"],["Lehm","formen"],["Pflanze","wachsen"],["Garten","gießen"],["Urzeit","früher"],["Sandkorn","winzig"],["Flutwelle","gewaltig"],["Muschel","öffnen"],["Meteorit","explodieren"],["Sternschnuppe","wünschen"],["Insel","einsam"],["Gebirge","wandern"],["Boot","rudern"],["Luft","atmen"],["Diamant","teuer"],["Eisen","stabil"],["Ebbe","wechseln"],["Eiszapfen","hängen"],["Meeresgrund","unten"],["Ufer","nah"],["Robbe","tauchen"],["Glühwürmchen","leuchten"],["Fata Morgana","verschwinden"],["Raupe","verwandeln"],["Lagune","ruhig"],["Lichtstrahl","gerade"],["Sandsturm","blind"],["Felswand","senkrecht"],["Gezeiten","regelmäßig"]],"1W":["Sphinx","Hexe","Pharao","Sarkophag","Rune","Riese","Zwerg","Einhorn","Kobold","Troll","Nixe","Höhlenmalerei","Totempfahl","Orakel","Schamane","Wünschelrute","Sintflut","Paradies","Phönix","Greif","Basilisk","Gnom","Seeungeheuer","Lindwurm","Yeti","Sahara","Matterhorn","Nil","Niagarafälle","Polarlicht","Regenwald","Mammutbaum","Obelisk","Chinesische Mauer","Hängende Gärten","Koloss von Rhodos","Leuchtturm von Alexandria","Machu Picchu","Osterinsel","Petra","Angkor Wat","Schatzinsel","Urwald","Höhlenmensch","Säbelzahntiger","Dinosaurier","Steinzeit","Sternenhimmel","Wasserfall","Geysir","Tropfsteinhöhle","Eisberg","Asteroid","Sonnentempel","Grabkammer","Hünengrab","Irrlicht","Moorleiche","Höhlenbär","Riesenkrake"],"2C":[["Ruhm","berühmt"],["Kaiser","regieren"],["Thron","herrschen"],["Palast","reich"],["Bettler","arm"],["Richter","gerecht"],["Ring","treu"],["Eid","schwören"],["Urkunde","wichtig"],["Sprichwort","bekannt"],["Gelehrter","weise"],["Wette","verlieren"],["Wunder","staunen"],["Ruine","vergessen"],["Denkmal","erinnern"],["Lehrer","erklären"],["Schule","lernen"],["Brücke","verbinden"],["Geschichte","erzählen"],["Lied","singen"],["Musik","tanzen"],["Tempel","heilig"],["Symbol","bedeuten"],["Hochzeit","heiraten"],["Abenteuer","erleben"],["Prinzessin","retten"],["Spiel","gewinnen"],["Gast","einladen"],["Witz","lustig"],["Geschenk","freuen"],["Rätsel","lösen"],["Landkarte","reisen"],["Bote","schicken"],["Münze","zahlen"],["Sünde","verboten"],["Bier","betrunken"],["Bibliothek","lesen"],["Notiz","schreiben"],["Kunstwerk","bewundern"],["Theater","zuschauen"],["Maske","verbergen"],["Trommel","klopfen"],["Flöte","pfeifen"],["Waage","wiegen"],["Feiertag","frei"],["Himmel","oben"],["Stadt","modern"],["Dom","prächtig"],["Gott","glauben"],["Vertrag","unterschreiben"],["Grenze","trennen"],["Versprechen","einhalten"],["Schatz","wertvoll"],["Gerücht","verbreiten"],["Bürger","wählen"],["Tradition","bewahren"],["Chor","gemeinsam"],["Ehre","edel"],["Zahl","rechnen"],["Name","heißen"]],"2D":[["Handel","tauschen"],["Verkäufer","anbieten"],["Käufer","bezahlen"],["Kunde","kaufen"],["Laden","verkaufen"],["Geld","sparen"],["Ware","liefern"],["Lager","aufbewahren"],["Bäcker","früh"],["Schmied","schwitzen"],["Schneider","messen"],["Nadel","nähen"],["Fischer","angeln"],["Hirte","hüten"],["Kaufmann","handeln"],["Metzger","schlachten"],["Gaukler","unterhalten"],["Bauer","pflanzen"],["Koch","lecker"],["Gewürz","fremd"],["Paket","einpacken"],["Leder","zäh"],["Wolle","stricken"],["Vase","zerbrechen"],["Tablett","servieren"],["Gastwirt","freundlich"],["Kneipe","gemütlich"],["Tuch","wischen"],["Truhe","verschließen"],["Stoff","färben"],["Barbier","kurz"],["Hut","aufsetzen"],["Uhrmacher","sorgfältig"],["Arbeitstag","anstrengend"],["Tee","ziehen"],["Kunst","schaffen"],["Wäsche","trocknen"],["Kuchen","teilen"],["Tänzer","elegant"],["Musiker","proben"],["Winzer","ernten"],["Maler","streichen"],["Flohmarkt","billig"],["Wirtshaus","bestellen"],["Handwerker","arbeiten"],["Schuster","reparieren"],["Kostprobe","probieren"],["Knecht","dienen"],["Lohn","verdienen"],["Werkstatt","basteln"],["Holzschnitzer","geschickt"],["Garn","reißen"],["Knopf","schließen"],["Lehrling","üben"],["Meister","können"],["Vorrat","genug"],["Pfand","zurückgeben"],["Schleifstein","schärfen"],["Seifenblase","platzen"],["Feuerholz","hacken"]],"2M":[["Armee","marschieren"],["Jäger","schießen"],["Ritter","kämpfen"],["Schütze","zielen"],["Grab","trauern"],["Pfeil","treffen"],["Soldat","gehorchen"],["Gefecht","feuern"],["Krieg","schrecklich"],["Rauch","husten"],["Festung","standhalten"],["Heer","erobern"],["Schmerz","weh"],["Tabak","rauchen"],["Lazarett","pflegen"],["Seuche","anstecken"],["Fieber","krank"],["Verbannung","fort"],["Axt","spalten"],["Dolch","verletzen"],["Verräter","lügen"],["Bogen","spannen"],["Steinschleuder","schleudern"],["Belagerung","warten"],["Kerker","einsperren"],["Henker","richten"],["Pirat","segeln"],["Hafen","anlegen"],["Fähre","übersetzen"],["Retter","befreien"],["Pest","sterben"],["Totengräber","begraben"],["Räuber","überfallen"],["Dieb","stehlen"],["Kanone","knallen"],["Medizin","heilen"],["Turnier","antreten"],["Rammbock","durchbrechen"],["Hinterhalt","überraschen"],["Feind","hassen"],["Wachturm","beobachten"],["Fluch","böse"],["Fehde","streiten"],["Duell","fordern"],["Schurke","fies"],["Krücke","stützen"],["Trompete","blasen"],["Wachhund","bellen"],["Kriegslist","täuschen"],["Witwe","traurig"],["Leibwächter","beschützen"],["Sturmglocke","warnen"],["Streitwagen","rasen"],["Geheimgang","entkommen"],["Fanfare","verkünden"],["Grabräuber","plündern"],["Kriegsherr","befehlen"],["Folterkammer","quälen"],["Kriegselefant","mächtig"],["Kette","fesseln"]],"2S":[["Schlüssel","abschließen"],["Schmuck","hübsch"],["Tor","passieren"],["Zimmer","aufräumen"],["Pedal","treten"],["Wohnung","mieten"],["Hebel","drücken"],["Weg","führen"],["Hand","halten"],["Kalender","pünktlich"],["Meißel","hauen"],["Wagen","fahren"],["Kutsche","transportieren"],["Leiter","klettern"],["Treppe","hinauf"],["Flaschenzug","heben"],["Zahnrad","greifen"],["Linse","vergrößern"],["Sanduhr","ablaufen"],["Säule","aufrecht"],["Zisterne","speichern"],["Aquädukt","leiten"],["Nagel","einschlagen"],["Schraube","locker"],["Fernrohr","entdecken"],["Möbel","einrichten"],["Gebäude","errichten"],["Bergwerk","fördern"],["Herd","heizen"],["Edelstein","schleifen"],["Zirkel","zeichnen"],["Abakus","zählen"],["Dach","decken"],["Karren","schieben"],["Zelt","aufbauen"],["Pendel","schwingen"],["Siegel","echt"],["Papyrus","beschreiben"],["Wasserrad","nutzen"],["Ruder","steuern"],["Anker","festhalten"],["Regal","ordnen"],["Uhrwerk","mechanisch"],["Maßband","genau"],["Pflock","befestigen"],["Riegel","sperren"],["Wasserleitung","versorgen"],["Töpferscheibe","drehen"],["Seilbrücke","schwanken"],["Sieb","filtern"],["Rohr","verlegen"],["Bauplan","planen"],["Schubkarre","kippen"],["Mühlstein","schwer"],["Hütte","einfach"],["Steinbruch","abbauen"],["Ölpresse","pressen"],["Irrgarten","verloren"],["Schranke","geschlossen"],["Stempel","drucken"]],"2W":["Athene","Olymp","Artemis","Hades","Poseidon","Apollon","Hermes","Herkules","Atlas","Pegasus","Zerberus","Minotaurus","Trojanisches Pferd","Odysseus","Zyklop","Kentaur","Sirene","Isis","Osiris","Anubis","Thor","Odin","Walküre","Midgard","Loki","Garten Eden","Venus","Amor","Nymphe","Satyr","Titan","Orpheus","Prometheus","Ikarus","Narziss","Ambrosia","Nektar","Ägäis","Amazone","König Artus","Merlin","Tafelrunde","Avalon","Camelot","Sindbad","Aladin","Wunderlampe","Fliegender Teppich","Dschinn","Ali Baba","Gilgamesch","Babylon","Sternbild","Sirius","Goldenes Vlies","Argonauten","Hydra","Elysium","Styx","Nibelungen"],"3C":["Plakat","Kampagne","Sendung","Psychologie","Zaubershow","Politik","Wettbewerb","Volksabstimmung","Debatte","Konzert","Orchester","Konferenz","Urteil","Demokratie","Karikatur","Vortrag","Wähler","Gesetz","Umfrage","Kandidat","Partei","Verhandlung","Gebet","Sprache","Jury","Oper","Tourismus","Messe","Präsidentschaft","Rezension","Zirkus","Jahrmarkt","Parlament","Monarchie","Krönung","Volksfest","Abschlussball","Hexenjagd","Aberglaube","Horoskop","Tarot","Marionette","Karneval","Maskenball","Ballett","Sinfonie","Dirigent","Kathedrale","Rathaus","Osterhase","Geburtstagsfeier","Diplomatie","Botschafter","Kaiserreich","Kino","Hymne","Festumzug","Geisterbahn","Wahrsager","Kabarett"],"3D":["Ermittler","Ausweis","Umkleidekabine","Währung","Gitarre","Dessert","Budget","Unterricht","Zoll","Zahlung","Konto","Tischtennis","Tarif","Pension","Finanzamt","Verbrecher","Buchhaltung","Fahrkarte","Haushalt","Geschäft","Rechtsanwalt","Kasino","Kredit","Basketball","Schuldner","Beamter","Briefmarke","Postbote","Kellner","Speisekarte","Trinkgeld","Quittung","Gehalt","Urlaub","Koffer","Campingplatz","Picknick","Kreuzworträtsel","Skatabend","Kartenspiel","Kegeln","Minigolf","Freizeitpark","Eisdiele","Bäckerei","Wochenmarkt","Bügeleisen","Fahrschule","Führerschein","Nachbar","Hausmeister","Vermieter","Rundfunkgebühr","Versicherung","Mahnung","Taschengeld","Handtasche","Regenschirm","Sonnenbrille","Wecker"],"3M":["Veteran","Häftling","Befehl","Brigade","Kriegsmarine","Rebell","Regiment","Gegner","Parole","Verteidigung","Infanterie","Ausrüstung","Weltkrieg","Bunker","Gefängnis","Bomber","Geisel","Haftbefehl","Gendarm","Gewehr","Scharfschütze","Munition","Luftangriff","U-Boot","Artillerie","Schützengraben","Stacheldraht","Gasmaske","Fallschirm","Morsecode","Telegramm","Funkspruch","Deserteur","Kapitulation","Front","General","Offizier","Rekrut","Kaserne","Torpedo","Minenfeld","Sprengstoff","Dynamit","Zünder","Luftalarm","Zuchthaus","Gefängnisausbruch","Wärter","Steckbrief","Kopfgeld","Flugzeugträger","Kriegsschiff","Feldlazarett","Marschbefehl","Schlachtschiff","Spähtrupp","Ausgangssperre","Zensur","Lagerfeuer","Feldflasche"],"3S":["Fotografie","Lotto","Physik","Desinfektion","Prothese","Wörterbuch","Projektor","Rechenschieber","Astronomie","Thermometer","Experiment","Zylinder","Biologie","Mikroskop","Teleskop","Glühbirne","Dampfmaschine","Lokomotive","Telefon","Grammophon","Telegraf","Fernglas","Barometer","Batterie","Generator","Turbine","Motor","Radio","Röntgenbild","Impfung","Narkose","Chemie","Labor","Formel","Globus","Seismograph","Achterbahn","Rubbellos","Tombola","Planetarium","Taschenrechner","Schallplatte","Nähmaschine","Fließband","Fabrik","Ingenieur","Erfinder","Patent","Botanik","Zoologie","Geologie","Fossil","Skelett","Herzschrittmacher","Pendeluhr","Taschenuhr","Lupe","Reagenzglas","Destillation","Stethoskop"],"3W":["Gespenst","Samurai","Dämon","Monster","Phantom","Gangster","Bandit","Mafia","Dracula","Magier","Zauberer","Hofnarr","Golem","Werwolf","Geisterhaus","Spukschloss","Ninja","Schatzkarte","Totenkopf","Untoter","Poltergeist","Ghul","Nekromant","Alchemist","Stein der Weisen","Elixier","Zaubertrank","Kristallkugel","Hexenkessel","Zauberbuch","Runenstein","Sensenmann","Kopfloser Reiter","Geisterschiff","Fliegender Holländer","Nessie","Frankenstein","Hexenmeister","Gruselkabinett","Fledermaus","Tarnkappe","Zauberspiegel","Hexensabbat","Teufelspakt","Rattenfänger","Rumpelstilzchen","Schneewittchen","Gestiefelter Kater","Froschkönig","Lebkuchenhaus","Dornröschen","Rotkäppchen","Gralsritter","Wiedergänger","Spuk","Seeräuberschatz","Geisterstunde","Zaubertrick","Hellseher","Bannkreis"],"4C":["Anarchismus","Sozialismus","Liberalismus","Kapitalismus","Mythos","Inferno","Buddhismus","Mythologie","Schadenfreude","Phänomen","Gruppenzwang","Hypothese","Mechanismus","Aktivismus","Spirale","Amnesie","Magnetismus","Lobbyismus","Humanismus","Komik","Bildungsbürgertum","Seminar","Symposium","Episode","Nervosität","Synthese","Zeitgeschichte","Optimismus","Pessimismus","Idealismus","Realismus","Romantik","Nostalgie","Ironie","Sarkasmus","Klischee","Vorurteil","Tabu","Utopie","Paradox","Dilemma","Ideologie","Bürokratie","Feminismus","Pazifismus","Patriotismus","Individualismus","Perfektionismus","Minimalismus","Hedonismus","Zynismus","Esoterik","Karma","Meditation","Weltschmerz","Charisma","Intuition","Ethik","Rhetorik","Existenzialismus"],"4D":["Probezeit","Suchmaschine","Werbekampagne","Bewerbungsgespräch","Menü","Miete","Journalismus","Annonce","Marktforschung","Vertrieb","Fachhandel","Beruf","Fernsehserie","Produktplatzierung","Recherche","Versandhandel","Betriebswirtschaft","Multimedia","Leasing","Tarifvertrag","Dienstleistung","Werbeagentur","Kommunikation","Zeitmanagement","Netzwerk","Lieferdienst","Onlineshop","Rabatt","Gutschein","Sonderangebot","Schnäppchen","Kundenkarte","Homeoffice","Großraumbüro","Kantine","Mittagspause","Überstunden","Betriebsrat","Gewerkschaft","Streik","Kündigung","Praktikum","Lebenslauf","Feierabend","Pendler","Fertiggericht","Tiefkühlpizza","Mikrowelle","Spülmaschine","Waschmaschine","Staubsauger","Fernbedienung","Talkshow","Quizshow","Seifenoper","Comic","Graffiti","Tattoo","Fitnessstudio","Bonusprogramm"],"4M":["Sicherheitslücke","Spionage","Emigration","Kriminalität","Rebellion","Droge","Opposition","Verschlüsselung","Eruption","Infektion","Beute","Trojaner","Einbruch","Wahlkampf","Einwanderung","Demonstration","Konflikt","Wahlbetrug","Inquisition","Brandanschlag","Attacke","Aufstand","Überwachung","Evakuierung","Taschendieb","Verschwörung","Protest","Raubüberfall","Kampfsport","Regime","Blockade","Geldwäsche","Fälschung","Diebstahl","Bewährung","Durchsuchung","Überfall","Korrosion","Finsternis","Mobbing","Erpressung","Entführung","Lösegeld","Schmuggel","Schwarzmarkt","Vetternwirtschaft","Steuerhinterziehung","Computervirus","Datenleck","Identitätsdiebstahl","Lauschangriff","Wanze","Kronzeuge","Alibi","Phantombild","Fingerabdruck","Tatort","Indiz","Verhör","Propaganda"],"4S":["Informatik","Computer","Breitband","Quantenphysik","Webseite","Elektrizität","Ozonschicht","Datenschutz","Navigation","Urheberrecht","Satellit","Immunsystem","Elektronik","Animation","Atom","Bildbearbeitung","Router","Firewall","Plasma","Mathematik","Infrarot","Technologie","Browser","Infrastruktur","Windkraft","Strom","Hardware","Datenbank","Software","Programmiersprache","Laser","Radar","Mikrochip","Smartphone","Roboterarm","Raumstation","Mondlandung","Rakete","Gentechnik","Klonen","Antibiotikum","Statistik","Radioaktivität","Magnetfeld","Elektron","Molekül","Erbgut","Solarzelle","Akku","Bildschirm","Tastatur","Festplatte","Speicherkarte","E-Mail","Passwort","Server","Halbleiter","Ultraschall","Glasfaser","Kernreaktor"],"4W":["Apokalypse","Walhalla","Büchse der Pandora","Andromeda","Zitadelle","Jupiter","Gladiator","Kleopatra","Archimedes","Ragnarök","Jungbrunnen","Zeitmaschine","Teleporter","Bermudadreieck","Kornkreis","El Dorado","Shangri-La","Nostradamus","Yggdrasil","Midgardschlange","Fenriswolf","Leviathan","Behemoth","Homunkulus","Androide","Cyborg","Unsterblichkeit","Mondbasis","Ufo","Außerirdischer","Fliegende Untertasse","Polarstern","Supervulkan","Meteoriteneinschlag","Komet","Sonnenwind","Milchstraße","Galaxie","Schwarzes Loch","Neutronenstern","Vesuv","Pompeji","Troja","Karthago","Sparta","Olympia","Thermopylen","Chimäre","Rheingold","Drachenschatz","Sternennebel","Byzanz","Unterwelt","Goldene Stadt","Mondgöttin","Kristallpalast","Schattenreich","Feenreich","Himmelsleiter","Erdmittelpunkt"],"5C":["Bevölkerungswachstum","Liberalisierung","Regeneration","Mobilisierung","Emanzipation","Rückeroberung","Demokratisierung","Isolation","Resozialisierung","Rehabilitation","Industrialisierung","Transformation","Organspende","Reformation","Kolonisation","Weltbevölkerung","Verstaatlichung","Privatisierung","Zeitverschiebung","Immunisierung","Unabhängigkeit","Modernisierung","Erschütterung","Sozialisation","Zivilisation","Weltrevolution","Urbanisierung","Bewältigung","Revitalisierung","Gefangenschaft","Beschleunigung","Gleichberechtigung","Erneuerung","Verdunkelung","Internationalisierung","Entschlüsselung","Zeitumstellung","Normalisierung","Umwälzung","Eroberung","Vergänglichkeit","Mechanisierung","Freilassung","Konvertierung","Umwandlung","Erschöpfung","Spontanheilung","Selbstbestimmung","Erleichterung","Kriminalisierung","Transhumanismus","Singularität","Simulationstheorie","Überbevölkerung","Entschleunigung","Selbstoptimierung","Bewusstseinswandel","Generationenvertrag","Wertewandel","Gedankenlesen"],"5D":["Genom","Vegetarier","Blogger","Genre","Inhaltsverzeichnis","Werbebanner","Rezensent","Accessoire","Internetzugang","Impressum","Benutzername","Abofalle","Wegwerfgesellschaft","Schlagwort","Individuum","Versicherer","Protagonist","Prominenz","Nettoeinkommen","Entertainer","Ökosystem","Bestseller","Fragebogen","Absolvent","Großstadtdschungel","Streamingdienst","Videoplattform","Kurznachricht","Sprachnachricht","Videoanruf","Livestream","Hashtag","Emoji","Selfie","Follower","Podcast","Lieferroboter","Smartwatch","Fitnesstracker","Sprachassistent","Paketstation","Elektroroller","Crowdfunding","Onlinedating","Partnerbörse","Bewertungsportal","Cookiebanner","Datenschutzerklärung","Nutzungsbedingungen","Mikroplastik","Klimabilanz","Fleischersatz","Haferdrink","Superfood","Pfandflasche","Mülltrennung","Elektroauto","Ladesäule","Mehrwegbecher","Sharing-Economy"],"5M":["Atombombe","Katastrophenfall","Metamorphose","Brandbekämpfung","Klimakatastrophe","Simulation","Endkampf","Außenpolitik","Waffenstillstand","Atomausstieg","Friedensnobelpreis","Freiheitskampf","Friedensvertrag","Diktatur","Wirtschaftspolitik","Interpol","Naturkatastrophe","Terrorabwehr","Strafzölle","Arbeitskampf","Embargo","Militäreinsatz","Volksbegehren","Steuerpolitik","Tarifstreit","Geldpolitik","Endzeit","Cyberkrieg","Drohnenangriff","Kampfroboter","Pandemie","Lockdown","Quarantäne","Massenüberwachung","Desinformation","Wettrüsten","Abschreckung","Weltsicherheitsrat","Staatsstreich","Inflation","Staatsbankrott","Wirtschaftskrise","Börsencrash","Ressourcenkrieg","Wasserknappheit","Hungersnot","Gletscherschmelze","Meeresspiegelanstieg","Artensterben","Hitzewelle","Stromausfall","Ernteausfall","Lieferkettenkrise","Raketenabwehr","Kriegsrecht","Fake News","Deepfake","Söldnerarmee","Grenzschließung","Katastrophenschutz"],"5S":["Klimamodell","Solarpark","Atomkraftwerk","Raumfahrt","Wärmedämmung","Meteorologie","Algorithmus","Alterungsprozess","Astrophysik","Erdatmosphäre","Wettervorhersage","Mikroelektronik","Kybernetik","Thermodynamik","Roboter","Naturwissenschaft","Erdgeschichte","Energiewende","Bioinformatik","Virtualisierung","Kernspaltung","Datenübertragung","Automation","Neutron","Windkraftanlage","Erdwärme","Treibhauseffekt","Sonneneinstrahlung","Systemtheorie","Kondensation","Quantenverschränkung","Teleportation","Exoplanet","Marsbesiedlung","Raumaufzug","Fusionsreaktor","Dunkle Energie","Gravitationswellen","Higgs-Teilchen","Stammzelle","Genschere","Gentherapie","Klon","Hologramm","Gedankensteuerung","Exoskelett","Erweiterte Realität","Virtuelle Realität","Neuronales Netz","Maschinelles Lernen","Supraleiter","Graphen","Wasserstoffantrieb","Elektromobilität","Raumsonde","Weltraumteleskop","Asteroidenbergbau","Antigravitation","Lichtgeschwindigkeit","Biotechnologie"]};
-const ROUNDS = [4,4,3,2,2], FUNKEN = [5,4,3,2,2], AGES = ["Feuer","Dorf","Stadt","Netz","Sterne"], T4 = ["D","C","M","S"];
-const CAT = {D:{n:"Haus",c:"H"},C:{n:"Geist",c:"G"},M:{n:"Macht",c:"M"},S:{n:"Technik",c:"T"},W:{n:"Mythos",c:"Y"}};
+const ROUNDS = [4,4,3,2,2], CELLS = [5,4,3,2,2], AGES = ["Urzeit","Mittelalter","Neuzeit","Gegenwart","Zukunft"], T4 = ["D","C","M","S"];
+const CAT = {D:{n:"Leben",c:"L"},C:{n:"Kultur",c:"K"},M:{n:"Konflikt",c:"F"},S:{n:"Technik",c:"T"},W:{n:"Rätsel",c:"R"}};
 const ICON = {
-  D:'<path d="M5 19v-8l7-6 7 6v8z"/><path d="M10 19v-5h4v5"/>',
-  C:'<path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.2"/>',
+  D:'<path d="M5 19C4 9 11 5 19 5c1 8-4 14-14 14z"/><path d="M5 19l8-8"/>',
+  C:'<path d="M12 7c-2-1.5-5-2-8-1.5V18c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5.5c-3-.5-6 0-8 1.5z"/><path d="M12 7v12.5"/>',
   M:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>',
   S:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
-  W:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/>'};
+  W:'<path d="M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.3-1.5 2.3v.5"/><path d="M12 19h.01"/>'};
 const chip = t => `<span class="chip" style="background:var(--${CAT[t].c})" role="img" aria-label="${CAT[t].n}"><svg viewBox="0 0 24 24">${ICON[t]}</svg></span>`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ";
 const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
 
 function rng(seed){ let h = 2166136261; for (const ch of seed) { h = Math.imul(h ^ ch.charCodeAt(0), 16777619); }
   return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function shuffle(a, r){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
-/* a game = 15 rounds, each with its card and a second card to choose from; everything follows from the code */
+/* a mission = 15 transmissions, each with its archive card and a second card to choose from; all from the channel code */
 function buildDeck(code){
   const r = rng(code), pools = {};
   for (const k in DATA) pools[k] = shuffle(DATA[k], r);
@@ -237,10 +246,10 @@ const newCode = () => Array.from({length: 4}, () => LETTERS[Math.floor(Math.rand
 const fresh = code => ({code, round: 0, redraw: {}, side: {}, pick: {}, open: false});
 
 let S, deck;
-function save(){ try { localStorage.setItem("urwort", JSON.stringify(S)); } catch (e) {} }
+function save(){ try { localStorage.setItem("urwort-kontakt", JSON.stringify(S)); } catch (e) {} }
 function start(saved){
   let s = saved && saved.code ? saved : null;
-  if (!s) { try { s = JSON.parse(localStorage.getItem("urwort") || "null"); } catch (e) {} }
+  if (!s) { try { s = JSON.parse(localStorage.getItem("urwort-kontakt") || "null"); } catch (e) {} }
   S = s && s.code && s.side ? s : fresh(newCode());
   deck = buildDeck(S.code); render();
 }
@@ -249,11 +258,11 @@ window.claude?.hot?.snapshot?.(() => S);
 function render(){
   const R = deck[S.round], re = !!S.redraw[S.round], side = re ? (S.side[S.round] || 0) : 0, rows = R.cards[side], pick = S.pick[S.round];
   $("card").style.setProperty("--age", `var(--a${R.g})`);
-  $("st-title").textContent = `${AGES[R.g - 1]} · Runde ${R.i} von ${R.n}`;
-  $("st-tok").innerHTML = `Funken in den Vorrat: <b>+${FUNKEN[R.g - 1]}</b>`;
-  $("c-age").textContent = `Zeitalter ${R.g} · ${AGES[R.g - 1]}`;
-  $("c-no").textContent = `${S.round + 1} / 15`;
-  $("sides").innerHTML = re ? [0, 1].map(k => `<button type="button" data-s="${k}" aria-pressed="${side === k}">Karte ${k + 1}</button>`).join("") : "";
+  $("st-title").textContent = AGES[R.g - 1];
+  $("st-tok").innerHTML = `Übertragung ${R.i} von ${R.n} · Akku laden: <b>+${CELLS[R.g - 1]} Zellen</b>`;
+  $("c-age").textContent = `Erdarchiv · ${AGES[R.g - 1]}`;
+  $("c-no").textContent = `Karte ${pad(S.round + 1)}/15`;
+  $("sides").innerHTML = re ? [0, 1].map(k => `<button type="button" data-s="${k}" aria-pressed="${side === k}">Karte ${String.fromCharCode(65 + k)}</button>`).join("") : "";
   $("rows").innerHTML = rows.map((x, k) => {
     const on = pick && pick[0] === side && pick[1] === k;
     return `<li><button class="row" type="button" data-k="${k}" aria-pressed="${!!on}">
@@ -263,13 +272,13 @@ function render(){
   $("card").classList.toggle("open", !!S.open);
   $("b-back").disabled = S.round === 0;
   $("b-redraw").disabled = re;
-  $("b-next").textContent = S.round === 14 ? "Letzte Runde · dann Punkte zählen" : "Nächste Runde";
+  $("b-next").textContent = S.round === 14 ? "Letzte Übertragung · dann Bilanz ziehen" : "Nächste Übertragung";
   $("b-next").disabled = S.round === 14;
   $("code").textContent = S.code;
   let k = 0;
   $("track").innerHTML = ROUNDS.map((n, gi) => `<div class="age" style="--c:var(--a${gi + 1})"><span>${AGES[gi]}</span><span class="dots">${
     Array.from({length: n}, () => { const c = k < S.round ? "dot done" : k === S.round ? "dot now" : "dot"; k++; return `<span class="${c}"></span>`; }).join("")
-  }</span><span class="t">+${FUNKEN[gi]}</span></div>`).join("");
+  }</span><span class="t">+${CELLS[gi]}</span></div>`).join("");
   save();
 }
 $("legend").innerHTML = ["D","C","M","S","W"].map(t => `<div>${chip(t)}${CAT[t].n}${t === "W" ? " · 2 Pkt." : ""}</div>`).join("");
@@ -284,8 +293,8 @@ $("b-back").addEventListener("click", () => { if (S.round > 0) { S.round--; S.op
 $("b-redraw").addEventListener("click", () => { S.redraw[S.round] = true; S.side[S.round] = 1; S.open = true; render(); });
 let armed = false;
 $("b-new").addEventListener("click", () => {
-  if (!armed) { armed = true; $("b-new").textContent = "Nochmal tippen"; setTimeout(() => { armed = false; $("b-new").textContent = "Neues Spiel"; }, 3000); return; }
-  armed = false; $("b-new").textContent = "Neues Spiel"; S = fresh(newCode()); deck = buildDeck(S.code); render();
+  if (!armed) { armed = true; $("b-new").textContent = "Nochmal tippen"; setTimeout(() => { armed = false; $("b-new").textContent = "Neue Mission"; }, 3000); return; }
+  armed = false; $("b-new").textContent = "Neue Mission"; S = fresh(newCode()); deck = buildDeck(S.code); render();
 });
 $("f-join").addEventListener("submit", e => {
   e.preventDefault(); const c = $("in-code").value.toUpperCase().replace(/[^A-Z]/g, "");
