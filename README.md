@@ -1,6 +1,6 @@
 # Urwort
 
-Ein kooperatives Erstkontakt-Spiel für 3–6 Personen. Ein fremdes Schiff ist gelandet; ihr seid das Kontaktteam, baut eine gemeinsame Sprache auf und erklärt den Besuchern die Erde, von der Urzeit bis zur Zukunft.
+Ein kooperatives Erstkontakt-Spiel für 3–6 Personen. Ein fremdes Schiff ist gelandet; ihr seid das Kontaktteam, baut eine gemeinsame Sprache auf und erklärt den Besuchern die Erde, vom ersten Feuer bis zu den Sternen.
 
 - **Mission:** Seite öffnen. Wer gerade dolmetscht, entschlüsselt die Archivkarte und wählt geheim einen von fünf Erdbegriffen. Die Einsatzregeln stehen in der App.
 - **Kanal:** Derselbe vierstellige Kanal gibt allen dieselben Archivkarten, so könnt ihr auch verteilt von mehreren Handys spielen.
